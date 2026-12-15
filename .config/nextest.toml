@@ -1,0 +1,11 @@
+[profile.default]
+slow-timeout = { period = "30s" }
+
+[profile.ci]
+fail-fast = false
+slow-timeout = { period = "30s", terminate-after = 4 }
+# No retries: flaky tests must be fixed, not hidden (constitution II).
+retries = 0
+
+[profile.ci.junit]
+path = "junit.xml"
