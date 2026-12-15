@@ -54,7 +54,7 @@ fn blank_name_fails_with_actionable_error() {
     let err = stderr(&output);
     assert!(err.contains("name must not be empty"), "stderr: {err}");
     assert!(err.contains("--name <NAME>"), "stderr: {err}");
-    assert!(output.stdout.is_empty());
+    assert_eq!(stdout(&output), "");
 }
 
 #[test]

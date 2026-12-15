@@ -50,8 +50,8 @@ fn greet(name: &str) -> anyhow::Result<()> {
 
 /// Sends structured logs to stderr. `RUST_LOG` wins over the `-v` count.
 fn init_logging(verbosity: u8) {
-    let filter = EnvFilter::try_from_default_env()
-        .unwrap_or_else(|_| EnvFilter::new(level_for(verbosity)));
+    let filter =
+        EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(level_for(verbosity)));
     tracing_subscriber::fmt()
         .with_env_filter(filter)
         .with_writer(std::io::stderr)
