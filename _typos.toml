@@ -1,0 +1,8 @@
+# typos configuration: https://github.com/crate-ci/typos/blob/master/docs/reference.md
+
+[files]
+# Generated or third-party text.
+extend-exclude = ["specs/", ".specify/", ".claude/"]
+
+[default.extend-words]
+# Add words here only when typos flags them falsely.
