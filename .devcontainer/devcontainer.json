@@ -1,18 +1,29 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
-// README at: https://github.com/devcontainers/templates/tree/main/src/python
+// README at: https://github.com/devcontainers/templates/tree/main/src/rust
 {
-	"name": "Python-Template-Repo",
+	"name": "Rust-Template-Repo",
 	// Build from a Dockerfile so OS packages are installed during image creation.
 	"build": {
 		"dockerfile": "Dockerfile"
 	},
-	// could also be "image": "ghcr.io/astral-sh/uv:latest" if you want to use the uv image directly,
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
-        "ghcr.io/devcontainers-extra/features/uv:1": {
+		// uv is only used for Spec Kit
+		"ghcr.io/devcontainers-extra/features/uv:1": {
 			"version": "0.12.5"
+		},
+		"ghcr.io/devcontainers/features/terraform:1": {
+			"version": "1.17.2"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {
+			"version": "2.107.0"
 		}
+	},
+
+	"remoteEnv": {
+		// Optional: a fine-grained token from the host for the gh CLI; see docs/CONTRIBUTING.md
+		"GH_TOKEN": "${localEnv:GH_TOKEN}"
 	},
 
 	// Configure tool-specific properties.
@@ -25,8 +36,9 @@
 		// Configure properties specific to VS Code.
 		"vscode": {
 			"extensions": [
-				"ms-python.python",
-				"charliermarsh.ruff",
+				"rust-lang.rust-analyzer",
+				"vadimcn.vscode-lldb",
+				"tamasfe.even-better-toml",
 				"usernamehw.errorlens"
 			],
 			"settings": {
@@ -34,16 +46,16 @@
 				"editor.tabSize": 4,
 				"editor.wordWrapColumn": 130,
 				"editor.rulers": [
-					120
+					100
 				]
 			}
 		}
 	},
-	
+
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [9000],
 
-	// Use 'portsAttributes' to set default properties for specific forwarded ports. 
+	// Use 'portsAttributes' to set default properties for specific forwarded ports.
 	// More info: https://containers.dev/implementors/json_reference/#port-attributes
 	// "portsAttributes": {
 	// 	"9000": {
@@ -51,7 +63,7 @@
 	// 		"onAutoForward": "notify"
 	// 	}
 	// },
-	
+
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": "./.devcontainer/postCreateCommand.sh"
 
