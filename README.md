@@ -9,6 +9,24 @@ The Rust Template Repo is a project on...
 - **Documentation:** https://docs.vannijnatten.dev/rtp
 
 
+# Install
+
+Install the latest release of the starter binary (Linux and macOS):
+
+```bash
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/vanNijnatten/rust-template-repo-v2/releases/latest/download/rust-template-repo-installer.sh | sh
+```
+
+On Windows (PowerShell):
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://github.com/vanNijnatten/rust-template-repo-v2/releases/latest/download/rust-template-repo-installer.ps1 | iex"
+```
+
+Archives and checksums for every platform are on the
+[Releases](https://github.com/vanNijnatten/rust-template-repo-v2/releases) page.
+
+
 # First Steps When Using the Template Repo
 - `specify init --integration claude .`
 - Open Claude Code
