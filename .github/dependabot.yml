@@ -1,0 +1,36 @@
+# Weekly dependency updates, at most one grouped PR per ecosystem.
+# Tool versions repeated in workflows and scripts are bumped by hand; see
+# docs/CONTRIBUTING.md#tool-versions.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      cargo:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: devcontainers
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      devcontainers:
+        patterns: ["*"]
+
+  - package-ecosystem: rust-toolchain
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      rust-toolchain:
+        patterns: ["*"]
