@@ -1,21 +1,69 @@
+# Run by prek (https://prek.j178.dev). Mirrors .github/workflows/smoke_test.yaml.
+# All tools are local binaries (installed by .devcontainer/postCreateCommand.sh) at the
+# same versions as CI, so prek never builds Python or Go hook environments.
 repos:
+    - repo: builtin
+      hooks:
+          - id: trailing-whitespace
+          - id: end-of-file-fixer
+          - id: check-yaml
+          - id: check-toml
+          - id: check-merge-conflict
 
-  - repo: local
-    hooks:
-      - id: ruff-check
-        name: Run ruff check
-        entry: uv run ruff check --fix
-        language: system
-        types: [python]
+    - repo: local
+      hooks:
+          - id: cargo-fmt
+            name: cargo fmt
+            entry: cargo fmt --all
+            language: system
+            types: [rust]
+            pass_filenames: false
 
-      - id: ruff-format
-        name: Run ruff format
-        entry: uv run ruff format
-        language: system
-        types: [python]
+          - id: cargo-clippy
+            name: cargo clippy
+            entry: cargo clippy --all-targets --all-features --locked -- -D warnings
+            language: system
+            files: \.rs$|^Cargo\.(toml|lock)$|^clippy\.toml$
+            pass_filenames: false
 
-      - id: mypy
-        name: Run mypy
-        entry: bash -c "uv run mypy src"
-        language: system
-        types: [python]
+          - id: gitleaks
+            name: gitleaks
+            entry: gitleaks git --pre-commit --staged --redact
+            language: system
+            pass_filenames: false
+
+          # --force-exclude keeps the _typos.toml excludes for files passed by prek.
+          - id: typos
+            name: typos
+            entry: typos --force-exclude
+            language: system
+            pass_filenames: true
+
+          - id: zizmor
+            name: zizmor
+            entry: zizmor --offline
+            language: system
+            files: ^\.github/workflows/
+            pass_filenames: true
+
+          - id: terraform-fmt
+            name: terraform fmt
+            entry: terraform -chdir=terraform fmt -recursive
+            language: system
+            files: ^terraform/.*\.(tf|tfvars)$
+            pass_filenames: false
+
+          # No backend: validation needs no Azure credentials or state access.
+          - id: terraform-init
+            name: terraform init (no backend)
+            entry: terraform -chdir=terraform init -backend=false -input=false -no-color
+            language: system
+            files: ^terraform/.*\.(tf|tfvars)$|^terraform/\.terraform\.lock\.hcl$
+            pass_filenames: false
+
+          - id: terraform-validate
+            name: terraform validate
+            entry: terraform -chdir=terraform validate -no-color
+            language: system
+            files: ^terraform/.*\.(tf|tfvars)$|^terraform/\.terraform\.lock\.hcl$
+            pass_filenames: false

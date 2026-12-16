@@ -1,0 +1,18 @@
+# cargo-deny configuration. CI runs: cargo deny check advisories bans sources
+# (no license checks). Docs: https://embarkstudios.github.io/cargo-deny/
+
+[advisories]
+# Vulnerability advisories always fail. Also fail on unmaintained crates anywhere in the
+# dependency graph, and on yanked versions.
+unmaintained = "all"
+yanked = "deny"
+# Add an ignored advisory only with a reason, e.g.
+# { id = "RUSTSEC-0000-0000", reason = "not reachable: ..." }
+ignore = []
+
+[bans]
+multiple-versions = "warn"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
