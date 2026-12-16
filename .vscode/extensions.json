@@ -1,14 +1,15 @@
 {
     "recommendations": [
         "ms-vscode-remote.remote-containers",
-        "charliermarsh.ruff",
         "eamodio.gitlens",
         "github.vscode-github-actions",
         "github.vscode-pull-request-github",
         "ibm.output-colorizer",
         "mechatroner.rainbow-csv",
-        "ms-python.python",
         "oderwat.indent-rainbow",
+        "rust-lang.rust-analyzer",
+        "tamasfe.even-better-toml",
         "usernamehw.errorlens",
+        "vadimcn.vscode-lldb",
     ]
 }
