@@ -46,7 +46,7 @@ tools below. Research ids (R-xx) refer to the feature's research notes.
 | R-19 | Updates | Dependabot weekly, grouped: cargo, github-actions, devcontainers, rust-toolchain |
 | R-20 | Spelling | typos |
 | R-21 | Unused deps | cargo-shear |
-| R-22 | Workflow security | zizmor (offline audits) |
+| R-22 | Workflow security | zizmor (offline audits); exceptions only for the generated `release.yml`, each with a reason |
 | R-23 | Commits | Conventional Commits; PR titles used for squash merges |
 
 ### Feature mapping
@@ -91,13 +91,13 @@ Every capability of the Python template and what it became.
 | ADRs | none | new | `docs/adr/0001-rust-template.md` (constitution VII) |
 | Spell check | none | new | typos (R-20) |
 | Unused dependency check | none | new | cargo-shear (R-21) |
-| Workflow security lint | none | new | zizmor (R-22) |
-| Action pinning | version tags | adapted | Full commit SHAs + version comments (R-14) |
+| Workflow security lint | none | new | zizmor; `zizmor.yml` holds documented exceptions for the generated `release.yml` only (R-22) |
+| Action pinning | version tags | adapted | Full commit SHAs + version comments; the generated `release.yml` is pinned through `[dist.github-action-commits]` (versions noted in `dist-workspace.toml`) (R-14) |
 | API break check | none | new | cargo-semver-checks against the last tag (R-17) |
 | Release PR + changelog | none (manual; `release.yml` notes categories) | new | release-plz, `CHANGELOG.md`, Conventional Commits (R-17, R-23) |
 | Release binaries + installers | none | new | cargo-dist, 5 targets, shell/PowerShell installers (R-18) |
-| Dependency updates | none | new | Dependabot: cargo, actions, devcontainers, weekly, grouped (R-19) |
-| Do-not-publish marker | `Private :: Do Not Upload` classifier | equivalent | release-plz `publish = false` (R-17) |
+| Dependency updates | none | new | Dependabot: cargo, actions, devcontainers, rust-toolchain, weekly, grouped (R-19) |
+| Do-not-publish marker | `Private :: Do Not Upload` classifier | equivalent | `publish = false` in `Cargo.toml` and `release-plz.toml`; `git_only` (release-plz) and `dist = true` (cargo-dist) keep releases working (R-17, R-18) |
 
 ## Alternatives
 

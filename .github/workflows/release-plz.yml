@@ -1,0 +1,112 @@
+name: Release-plz
+
+# Opens or updates the release PR (version bump + CHANGELOG.md) and tags merged releases.
+# The v* tag starts release.yml (cargo-dist), which builds and publishes the binaries.
+# Needs a GitHub App: see docs/CONTRIBUTING.md#release-setup.
+
+on:
+    push:
+        branches:
+            - main
+
+permissions: {}
+
+concurrency:
+    group: release-plz-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    # Tag the version from a merged release PR, when it is not tagged yet.
+    release-plz-release:
+        name: Release-plz release
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: read
+
+        steps:
+            - name: Check release secrets
+              env:
+                RELEASE_APP_ID: ${{ secrets.RELEASE_APP_ID }}
+              run: |
+                if [[ -z "$RELEASE_APP_ID" ]]; then
+                  echo "::error::Release automation needs RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY secrets; see docs/CONTRIBUTING.md#release-setup"
+                  exit 1
+                fi
+
+            # An App token, unlike GITHUB_TOKEN, lets the pushed tag start release.yml.
+            - name: Create GitHub App token
+              id: app-token
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                app-id: ${{ secrets.RELEASE_APP_ID }}
+                private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+                permission-contents: write
+                permission-pull-requests: read
+
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                fetch-depth: 0
+                persist-credentials: false
+                token: ${{ steps.app-token.outputs.token }}
+
+            - name: Install Rust
+              uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+
+            - name: Run release-plz
+              uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
+              with:
+                command: release
+                version: 0.5.0
+              env:
+                GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+
+    # Open or update the single release PR.
+    release-plz-pr:
+        name: Release-plz PR
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+        concurrency:
+            group: release-plz-pr-${{ github.ref }}
+            cancel-in-progress: false
+
+        steps:
+            - name: Check release secrets
+              env:
+                RELEASE_APP_ID: ${{ secrets.RELEASE_APP_ID }}
+              run: |
+                if [[ -z "$RELEASE_APP_ID" ]]; then
+                  echo "::error::Release automation needs RELEASE_APP_ID and RELEASE_APP_PRIVATE_KEY secrets; see docs/CONTRIBUTING.md#release-setup"
+                  exit 1
+                fi
+
+            # An App token, unlike GITHUB_TOKEN, makes CI run on the release PR.
+            - name: Create GitHub App token
+              id: app-token
+              uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+              with:
+                app-id: ${{ secrets.RELEASE_APP_ID }}
+                private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+                permission-contents: write
+                permission-pull-requests: write
+
+            - name: checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                fetch-depth: 0
+                persist-credentials: false
+                token: ${{ steps.app-token.outputs.token }}
+
+            - name: Install Rust
+              uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+
+            - name: Run release-plz
+              uses: release-plz/action@9e6a522cd311cdbedafbbb111a9aa82d2f97f90b # v0.5.149
+              with:
+                command: release-pr
+                version: 0.5.0
+              env:
+                GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}

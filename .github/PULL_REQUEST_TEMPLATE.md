@@ -1,3 +1,4 @@
+<!--- Use a Conventional Commit title, e.g. "feat: add --shout option" or "fix!: ..." (see CONTRIBUTING) -->
 <!--- Provide a general summary of your changes in the Title above -->
 
 ## Related Issue(s) and Motivation
