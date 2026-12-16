@@ -1,4 +1,4 @@
-# Code of Conduct - Python Template Repo
+# Code of Conduct - Rust Template Repo
 
 ## Our Pledge
 

@@ -1,26 +1,27 @@
-# Python Template Repo
+# Rust Template Repo
 
-![Smoke Test](https://github.com/vanNijnattenDataCraft/python-template-repo/actions/workflows/smoke_test.yaml/badge.svg)
-[![security: bandit](https://img.shields.io/badge/security-bandit-yellow.svg)](https://github.com/PyCQA/bandit)
+![Smoke Test](https://github.com/vanNijnatten/rust-template-repo-v2/actions/workflows/smoke_test.yaml/badge.svg)
+[![security: cargo-deny](https://img.shields.io/badge/security-cargo--deny-blue.svg)](https://github.com/EmbarkStudios/cargo-deny)
 
-The Python Template Repo is a project on...
+The Rust Template Repo is a project on...
 
-- **Website:** https://projects.vannijnatten.dev/ptp
-- **Documentation:** https://docs.vannijnatten.dev/ptp
+- **Website:** https://projects.vannijnatten.dev/rtp
+- **Documentation:** https://docs.vannijnatten.dev/rtp
 
 
 # First Steps When Using the Template Repo
-- `specify init my-project --ai claude`
+- `specify init --integration claude .`
 - Open Claude Code
 - `/specify "[Some description of what you want to build]"`
 - `/plan "[something]"`
 - `/tasks "[something]"`
 - `/implement "[something]"`
+- Try the starter program: `cargo run -- --name you`
 
 
 # Code of Conduct
 
-The Python Template Repo is an open source project developed by a lonely developer in need of contributors.
+The Rust Template Repo is an open source project developed by a lonely developer in need of contributors.
 - Please read the [Code of Conduct](./docs/CODE_OF_CONDUCT.md) for guidance on how to interact with others in a way that makes a community thrive.
 - Please also read how to [Contribute](./docs/CONTRIBUTING.md), if you would like to contribute.
 
