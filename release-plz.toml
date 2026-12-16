@@ -1,0 +1,22 @@
+# release-plz configuration: https://release-plz.dev/docs/config
+# Opens release PRs (version bump + CHANGELOG.md) and tags merged releases.
+# cargo-dist builds the binaries and creates the GitHub Release (dist-workspace.toml).
+
+[workspace]
+# Never publish to crates.io (see docs/CONTRIBUTING.md#release-setup).
+publish = false
+# Detect the released version from git tags, not the registry. This also makes
+# release-plz release packages that have `publish = false` in Cargo.toml.
+git_only = true
+git_tag_enable = true
+# cargo-dist creates the GitHub Release.
+git_release_enable = false
+changelog_update = true
+# The registry-based check cannot work without publishing; CI runs
+# cargo-semver-checks against the last tag instead (smoke_test.yaml).
+semver_check = false
+
+# The only package. It has `publish = false` in Cargo.toml; `git_only` above keeps
+# release PRs and tags for it.
+[[package]]
+name = "rust-template-repo"
