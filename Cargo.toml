@@ -27,3 +27,12 @@ pedantic = { level = "warn", priority = -1 }
 cognitive_complexity = "warn"
 too_many_lines = "warn"
 unwrap_used = "warn"
+
+# The profile that 'dist' will build with
+[profile.dist]
+inherits = "release"
+lto = "thin"
+
+[package.metadata.dist]
+# publish = false would make cargo-dist skip this package; build it anyway.
+dist = true
